@@ -318,7 +318,7 @@ export function SettingsSheet({
 
             <p className="about-line">把远方拆成今天，把完成打成一个结。</p>
             <div className="about-meta">
-              <span>版本 2.8.2</span>
+              <span>版本 2.8.3</span>
               <span>本地优先</span>
               <span>
                 {isDesktopApp

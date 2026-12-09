@@ -4793,7 +4793,7 @@ fieldset {
 
 .splash-screen.is-leaving {
   pointer-events: none;
-  animation: splash-out 0.42s ease forwards;
+  animation: splash-out 0.24s ease forwards;
 }
 
 .splash-inner {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { LogoMark } from './Icons'
 
 const QUOTES = [
@@ -17,6 +17,7 @@ export function SplashScreen({ onDone }: SplashScreenProps) {
     () => QUOTES[Math.floor(Math.random() * QUOTES.length)],
   )
   const [leaving, setLeaving] = useState(false)
+  const skip = useCallback(() => setLeaving(true), [])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLeaving(true), 2600)
@@ -25,16 +26,27 @@ export function SplashScreen({ onDone }: SplashScreenProps) {
 
   useEffect(() => {
     if (!leaving) return
-    const timer = window.setTimeout(onDone, 420)
+    const timer = window.setTimeout(onDone, 260)
     return () => window.clearTimeout(timer)
   }, [leaving, onDone])
 
   return (
     <div
       className={`splash-screen${leaving ? ' is-leaving' : ''}`}
-      onClick={() => setLeaving(true)}
-      role="status"
-      aria-label="结绳开屏"
+      onClick={skip}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return
+        skip()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          skip()
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="点击跳过开屏"
     >
       <div className="splash-inner">
         <span className="splash-mark">

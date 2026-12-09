@@ -92,6 +92,10 @@ try {
   )
   check('开屏随机显示四句名言之一')
 
+  await page.locator('.splash-screen').click()
+  await page.locator('.splash-screen').waitFor({ state: 'detached', timeout: 2000 })
+  check('点击开屏可以跳过')
+
   await page.evaluate(() => localStorage.clear())
   await page.reload({ waitUntil: 'networkidle' })
   await waitForSplash()
